@@ -6,7 +6,7 @@ ComfyUI 自制插件工具包（合并维护）。分类前缀 `Murphys Toolkit`
 |---|---|---|
 | Murphys 外部提示词增强 · 通用（技能 · 外部API） | `ExternalPromptEnhancer` | 经 OpenAI 兼容 API 调用外部大模型，按 skill 把双区请求加工成结构化成品提示词 |
 | Murphys 自锁闩 · 通用（任意输入） | `MurphysLatch` | 连发/单发闸门：任意类型输入的自锁冻结与复用 |
-| Murphys Basalt 卸载模型 | `BasaltUnload` | 排队时卸载 basalt 已加载模型并等待显存释放，再直通下游 |
+| Murphys Basalt 卸载模型 | `BasaltUnload` | 节点真运行时（仅该节点被执行）卸载 basalt 已加载模型并等待显存释放，再直通下游 |
 | Murphys 深度清理显存与内存 | `MurphysCleanMemory` | easy cleanGpuUsed 增强克隆：全量卸模型+多轮 gc+显存缓存清理，可选清 easy-use/节点缓存（内存大头），直通下游 |
 | Murphys 切换 · 数据+布尔输出（联动） | `MurphysSwitchBool` | 原生 If/Else 切换 + 额外一路「当前所选布尔值」输出，供下游切换节点联动 |
 
