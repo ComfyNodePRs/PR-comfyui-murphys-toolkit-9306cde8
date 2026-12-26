@@ -1,11 +1,8 @@
 name: Publish to Comfy registry
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-    paths:
-      - "pyproject.toml"
+    tags: ["v*"]
+  workflow_dispatch:
 
 jobs:
   publish-node:
@@ -14,7 +11,36 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+
+      - name: Resolve version (tag is the source of truth)
+        id: ver
+        run: |
+          PYPROJECT_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -1)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="$PYPROJECT_VERSION"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+            if [ "$PYPROJECT_VERSION" != "$VERSION" ]; then
+              echo "::error::Version mismatch: tag is $VERSION but pyproject.toml says $PYPROJECT_VERSION. Bump pyproject.toml in the tagged commit."
+              exit 1
+            fi
+          fi
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Invalid semver: $VERSION"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already published
+        id: dup
+        run: |
+          NAME=$(sed -n 's/^name = "\(.*\)"/\1/p' pyproject.toml | head -1)
+          COUNT=$(curl -sf "https://api.comfy.org/nodes/$NAME/versions" | jq --arg v "${{ steps.ver.outputs.version }}" '[.[] | select(.version == $v)] | length')
+          echo "already=$([ "$COUNT" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - name: Publish Custom Node
+        if: steps.dup.outputs.already != 'true'
         uses: Comfy-Org/publish-node-action@main
         with:
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+
+      - name: Note duplicate
+        if: steps.dup.outputs.already == 'true'
+        run: echo "Version ${{ steps.ver.outputs.version }} is already on the registry - nothing to publish."
