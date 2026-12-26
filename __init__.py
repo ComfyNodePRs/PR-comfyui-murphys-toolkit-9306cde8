@@ -6,7 +6,8 @@
 - Murphys 自锁闩 · 通用（任意输入）               —— MurphysLatch
 - Murphys Basalt 卸载模型                         —— BasaltUnload（显存/内存释放闸门）
 - Murphys 深度清理显存与内存                       —— MurphysCleanMemory（easy cleanGpuUsed 增强克隆）
-- Murphys 切换 · 数据+布尔输出（联动）              —— MurphysSwitchBool（原生切换 + 布尔输出）
+- Murphys 切换（布尔输出）                         —— MurphysSwitchBool（原生切换 + 布尔输出）
+- Murphys 反向切换（布尔输出）                      —— MurphysRouteSwitch（反向切换：分流 + 布尔输出）
 
 服务端路由（提示词增强配套）：
 - GET  /externalprompt/skills
@@ -43,9 +44,13 @@ from .murphys_bool_switch import (
     NODE_CLASS_MAPPINGS as _BSW_MAP,
     NODE_DISPLAY_NAME_MAPPINGS as _BSW_DISP,
 )
+from .murphys_route_switch import (
+    NODE_CLASS_MAPPINGS as _RS_MAP,
+    NODE_DISPLAY_NAME_MAPPINGS as _RS_DISP,
+)
 
-NODE_CLASS_MAPPINGS = {**_ENH_MAP, **_LT_MAP, **_BS_MAP, **_CM_MAP, **_BSW_MAP}
-NODE_DISPLAY_NAME_MAPPINGS = {**_ENH_DISP, **_LT_DISP, **_BS_DISP, **_CM_DISP, **_BSW_DISP}
+NODE_CLASS_MAPPINGS = {**_ENH_MAP, **_LT_MAP, **_BS_MAP, **_CM_MAP, **_BSW_MAP, **_RS_MAP}
+NODE_DISPLAY_NAME_MAPPINGS = {**_ENH_DISP, **_LT_DISP, **_BS_DISP, **_CM_DISP, **_BSW_DISP, **_RS_DISP}
 WEB_DIRECTORY = "./web/js"
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

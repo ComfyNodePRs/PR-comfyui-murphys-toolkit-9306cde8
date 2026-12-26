@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Murphys 切换 · 数据+布尔输出：原生 If/Else 切换 + 当前布尔值输出（联动切换用）。
+"""Murphys 切换（布尔输出）：原生 If/Else 切换 + 当前布尔值输出（联动切换用）。
 
 语义：
 - switch：选择信号（控件切换，也可连线）；on_true / on_false：两个数据源输入（任意类型）。
@@ -42,5 +42,5 @@ NODE_CLASS_MAPPINGS = {
     "MurphysSwitchBool": MurphysSwitchBool,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MurphysSwitchBool": "Murphys 切换 · 数据+布尔输出（联动）",
+    "MurphysSwitchBool": "Murphys 切换（布尔输出）",
 }
